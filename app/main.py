@@ -1,0 +1,12 @@
+from fastapi import FastAPI
+from app.api import auth, rating, leaderboard
+
+app = FastAPI()
+
+app.include_router(auth.router)
+app.include_router(rating.router)
+app.include_router(leaderboard.router)
+
+@app.get("/")
+def root():
+    return {"message": "Arena Backend Running"}
