@@ -1,3 +1,4 @@
+#DO NOT MODIFY PART-A
 import mysql.connector
 
 def get_connection():
@@ -7,3 +8,4 @@ def get_connection():
         password="",
         database="arena"
     )
+#DO NOT MODIFY PART-A
