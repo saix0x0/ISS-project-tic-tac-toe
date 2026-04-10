@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Face Login</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <div id="auth-container" hidden>
+
+        <h1>Face Login</h1>
+        <p class="subtitle">Position your face in the frame</p>
+
+        <div id="camera-frame">
+            <video id="webcam" autoplay playsinline></video>
+        </div>
+
+        <canvas id="snapshot" hidden></canvas>
+
+        <button id="capture-btn">Scan Face</button>
+
+        <p id="status-msg"></p>
+
+    </div>
+    <!-- GAME SCREEN (hidden until login succeeds) -->
+    <div id="game-container">
+
+        <h2 id="turn-indicator"></h2>
+
+        <div id="board">
+            <div class="cell" data-index="0"></div>
+            <div class="cell" data-index="1"></div>
+            <div class="cell" data-index="2"></div>
+            <div class="cell" data-index="3"></div>
+            <div class="cell" data-index="4"></div>
+            <div class="cell" data-index="5"></div>
+            <div class="cell" data-index="6"></div>
+            <div class="cell" data-index="7"></div>
+            <div class="cell" data-index="8"></div>
+        </div>
+
+        <p id="game-status"></p>
+        <button id="restart-btn">Play Again</button>
+
+    </div>
+
+
+    <script src="js/ui/webcam.js"></script>
+    <script type="module" src="js/ui/game.js"></script>
+
+</body>
+
+</html>
