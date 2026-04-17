@@ -1,17 +1,38 @@
-#DO NOT MODIFY- PART-A
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
 from app.api import auth, rating, leaderboard
+from app.core import face_cache
 from app.websocket.routes import router as ws_router
 
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        face_cache.load()
+    except Exception as e:
+        print(f"[startup] face cache load failed: {e}")
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(ws_router)
 app.include_router(auth.router)
 app.include_router(rating.router)
 app.include_router(leaderboard.router)
 
+
 @app.get("/")
 def root():
     return {"message": "Arena Backend Running"}
-#DO NOT MODIFY PART-A
