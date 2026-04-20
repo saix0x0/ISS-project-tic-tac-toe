@@ -1,6 +1,6 @@
 from threading import Lock
 from app.db.mongo import get_all_images
-from utils.facial_recognition_module import build_encodings_cache
+from app.utils.facial_recognition_module import build_encodings_cache
 
 _cache = {}
 _lock = Lock()

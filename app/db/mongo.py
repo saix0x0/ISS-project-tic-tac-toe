@@ -1,6 +1,6 @@
 from pymongo import MongoClient
 
-client = MongoClient("mongodb://localhost:27017/")
+client = MongoClient("mongodb+srv://atharva_sharma1109:#Atharva2007*@cluster0.is2pusc.mongodb.net/?appName=Cluster0")
 db = client["arena"]
 collection = db["images"]
 

@@ -3,7 +3,7 @@ from pydantic import BaseModel, Field
 
 from app.db.mysql import get_connection
 from app.core import session, face_cache
-from utils.facial_recognition_module import find_closest_match
+from app.utils.facial_recognition_module import find_closest_match
 
 router = APIRouter()
 
