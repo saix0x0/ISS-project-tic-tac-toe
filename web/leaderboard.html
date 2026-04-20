@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboard — Arena</title>
+    <meta name="description" content="Arena Tic-Tac-Toe global ELO leaderboard — see who reigns supreme." />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <div class="leaderboard-wrap">
+
+        <a href="index.html" class="lb-back" id="back-to-arena-link">← Back to Arena</a>
+
+        <header class="lb-header">
+            <h1>Leaderboard</h1>
+            <p>Rankings by ELO rating — updated after every match</p>
+        </header>
+
+        <table class="leaderboard-table" id="leaderboard-table" aria-label="Player rankings">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Player</th>
+                    <th style="text-align:right">ELO</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+                <tr>
+                    <td colspan="3" class="lb-loading">Loading rankings…</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <script>
+        async function loadLeaderboard() {
+            const tbody = document.getElementById('leaderboard-body');
+            try {
+                const res = await fetch('/leaderboard');
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const players = await res.json();
+
+                if (!players || players.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" class="lb-loading">No players yet — be the first!</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = players.map((p, i) => {
+                    const rank      = i + 1;
+                    const rankClass = rank <= 3 ? `rank-${rank}` : '';
+                    const medal     = rank === 1 ? '1st' : rank === 2 ? '2nd' : rank === 3 ? '3rd' : rank;
+
+                    return `
+                        <tr class="${rankClass}" id="player-row-${rank}">
+                            <td class="rank-num">${medal}</td>
+                            <td class="lb-name">${escapeHtml(p.name || p.uid)}</td>
+                            <td class="lb-elo">${p.rating ?? p.elo_rating ?? '—'}</td>
+                        </tr>
+                    `;
+                }).join('');
+
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="3" class="lb-error">Could not load rankings: ${err.message}</td></tr>`;
+                console.error('[Leaderboard]', err);
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        loadLeaderboard();
+    </script>
+
+</body>
+
+</html>

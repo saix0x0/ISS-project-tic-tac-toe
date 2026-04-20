@@ -5,11 +5,17 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import auth, rating, leaderboard
 from app.core import face_cache
+from app.db.mysql import init_db
 from app.websocket.routes import router as ws_router
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    try:
+        init_db()
+    except Exception as e:
+        print(f"[startup] db init failed: {e}")
+        
     try:
         face_cache.load()
     except Exception as e:
@@ -33,6 +39,6 @@ app.include_router(rating.router)
 app.include_router(leaderboard.router)
 
 
-@app.get("/")
-def root():
-    return {"message": "Arena Backend Running"}
+from fastapi.staticfiles import StaticFiles
+
+app.mount("/", StaticFiles(directory="web", html=True), name="web")
