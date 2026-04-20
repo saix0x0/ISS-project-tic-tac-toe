@@ -113,6 +113,9 @@ restartBtn.addEventListener('click', () => {
     document.getElementById('lobby-container').hidden = false;
     restartBtn.hidden = true;
     statusEl.textContent = '';
+    const confettiContainer = document.getElementById('confetti-container');
+    confettiContainer.innerHTML = '';
+    confettiContainer.hidden = true;
     cells.forEach(cell => {
         cell.textContent = '';
         cell.classList.remove('winner', 'taken');
@@ -153,8 +156,35 @@ function _showResult(type, title, sub) {
 
 function _triggerWinParticles() {
     const board = document.getElementById('board');
+    const container = document.getElementById('confetti-container');
+    
+    // Board flash
     board.classList.remove('board-flash');
-    void board.offsetWidth;          // flush so re-adding triggers animation
+    void board.offsetWidth;          
     board.classList.add('board-flash');
-    board.addEventListener('animationend', () => board.classList.remove('board-flash'), { once: true });
+
+    // CSS Confetti
+    container.innerHTML = '';
+    container.hidden = false;
+    const colors = ['#e11d48', '#fb7185', '#4ade80', '#fbbf24', '#38bdf8'];
+    
+    for (let i = 0; i < 40; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        
+        // Randomize
+        const left = Math.random() * 100;
+        const delay = Math.random() * 2;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const size = 5 + Math.random() * 10;
+        
+        piece.style.left = `${left}%`;
+        piece.style.animationDelay = `${delay}s`;
+        piece.style.backgroundColor = color;
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size}px`;
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        
+        container.appendChild(piece);
+    }
 }
